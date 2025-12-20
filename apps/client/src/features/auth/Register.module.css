@@ -1,0 +1,119 @@
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('/bkg_img.png');
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 20px 0;
+}
+
+.register_form {
+  background-color: var(--color-white);
+  width: 400px;
+  border-radius: 8px;
+  height: fit-content;
+}
+
+.register_form form {
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.formHead {
+  padding: 10px 20px;
+}
+
+.formHead > h1 {
+  width: 100%;
+  font-size: 1.5rem;
+  margin-top: 5px;
+}
+
+.formHead div {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formHead > div p:last-child {
+  color: gray;
+}
+
+.formHead p a {
+  color: var(--color-purple);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.formHead p a:hover {
+  text-decoration: underline;
+}
+
+.register_form section {
+  display: flex;
+  flex-direction: column;
+}
+
+.submit_btn {
+  background-color: var(--color-black);
+  color: var(--color-purple);
+  border: none;
+  padding: 8px 0;
+  width: 100%;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+}
+
+.submit_btn:hover {
+  filter: contrast(0.8);
+}
+
+.submit_btn:disabled {
+  filter: contrast(0.6);
+}
+
+.submit_btn:disabled:hover {
+  cursor: not-allowed;
+  filter: contrast(0.6);
+}
+
+section.password {
+  position: relative;
+}
+
+.toggle_pwd_view {
+  background: none;
+  border: none;
+  width: fit-content;
+  position: absolute;
+  padding: 0;
+  right: 10px;
+  top: 35px;
+  color: var(--color-purple);
+}
+
+.file_select input {
+  padding: 0;
+}
+
+@media (max-width: 500px) {
+  .register_form {
+    width: 90%;
+    margin-top: 20px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  /* .register_form {
+    width: 70vw;
+    margin-top: 20px;
+  } */
+}

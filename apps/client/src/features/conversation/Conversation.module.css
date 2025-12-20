@@ -1,0 +1,277 @@
+.discussion {
+  background-image: url('/bkg_img.png');
+  position: relative;
+  max-height: 100vh;
+  display: grid;
+  grid-template-rows: 50px 1fr 50px;
+  overflow: hidden;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 10px;
+  overflow: auto;
+  padding-bottom: 60px;
+}
+
+.discussion-header {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  height: 100%;
+  background-color: #fff;
+  color: var(--color-black);
+  padding-left: 10px;
+  width: 100%;
+  top: 0;
+  z-index: 99;
+}
+
+.discussion-header a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.discussion-header svg,
+.discussion-header img {
+  width: 40px;
+  height: 40px;
+}
+
+.discussion-header img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.discussion-header p {
+  display: flex;
+  flex-direction: column;
+}
+
+.offline,
+.online {
+  font-size: 11px;
+  font-weight: 300;
+}
+
+.online {
+  color: green;
+}
+
+.offline {
+  color: var(--color-red);
+}
+
+.input-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  bottom: 10px;
+  right: 0;
+  height: fit-content;
+}
+
+.msg-container {
+  min-height: 40px;
+  display: grid;
+  grid-template-columns: 60px 1fr 35px;
+  align-items: center;
+  background-color: var(--input-bkg-color);
+  border-radius: 30px;
+  width: 90%;
+}
+
+.input-section textarea {
+  height: 90%;
+  background-color: var(--input-bkg-color);
+  outline: none;
+  border: 1px solid var(--input-border-color);
+  padding: 5px 10px;
+  resize: none;
+  overflow: auto;
+  border: none;
+}
+
+.input-section textarea::placeholder {
+  font-weight: 300;
+}
+
+.send-btn {
+  background-color: var(--color-black);
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-black);
+  color: var(--color-purple);
+}
+
+.send-btn svg {
+  width: 25px;
+  height: 25px;
+}
+
+.add-img svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  transition: transform 0.3s;
+}
+
+.send-btn:hover {
+  filter: brightness(0.9);
+}
+
+.add-img {
+  width: fit-content;
+  height: auto;
+  padding-left: 6px;
+  border: none;
+  display: flex;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+
+.add-img label {
+  cursor: pointer;
+}
+
+.add-img span {
+  color: green;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.add-img span button {
+  color: red;
+  background: none;
+  width: fit-content;
+  height: fit-content;
+  border: none;
+  text-align: center;
+}
+.popup {
+  background-color: var(--color-purple);
+  color: #000;
+  border: 2px solid var(--color-red);
+  padding: 5px;
+  border-radius: 5px;
+  box-shadow: var(--shadow-on-white);
+  font-size: 15px;
+  animation: show-popup 0.3s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.popup-timeout {
+  transform-origin: left;
+  height: 3px;
+  width: 100%;
+  background-color: var(--color-black);
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  animation: popup-timeout 10s linear;
+  animation-fill-mode: forwards;
+}
+
+.popup-bkc {
+  width: 90%;
+  position: absolute;
+  transform: translateY(-300%);
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes popup-timeout {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes show-popup {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.msg-card {
+  padding: 3px 6px;
+  width: fit-content;
+  height: auto;
+  max-width: 70%;
+  color: var(--color-black);
+  border-radius: 10px;
+  font-weight: 400;
+  font-size: 17px;
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr 15px;
+}
+
+.msg-card img {
+  border-radius: 10px;
+  width: 100%;
+  height: auto;
+}
+
+.msg-bkc {
+  height: fit-content;
+  width: 100%;
+  display: flex;
+}
+
+.time {
+  font-size: 12px;
+  color: var(--color-black);
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  justify-self: self-end;
+}
+
+.loading {
+  color: #fff;
+  width: 100%;
+  text-align: center;
+  animation: show-loading 2s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes show-loading {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .discussion {
+    height: calc(100vh - 60px);
+    overflow: auto;
+  }
+  .input-section {
+    padding-bottom: 10px;
+  }
+}

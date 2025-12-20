@@ -11,12 +11,14 @@
     "test": "vitest"
   },
   "dependencies": {
+    "@msgapp/api-client": "workspace:*",
+    "@msgapp/ui": "workspace:*",
+    "@msgapp/utils": "workspace:*",
+    "country-list": "^2.4.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router": "^7.9.6",
-    "@msgapp/ui": "workspace:*",
-    "@msgapp/api-client": "workspace:*",
-    "@msgapp/utils": "workspace:*"
+    "react-select": "^5.10.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
