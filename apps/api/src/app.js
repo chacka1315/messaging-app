@@ -18,13 +18,14 @@ const corsConfig = getCorsOptions();
 app.use(cors(corsConfig));
 app.use(express.json());
 app.use(cookieParser());
-app.use(morgan('dev'));
 
-//routing
-// app.use((req, res, next) => {
-//   console.log('Cookie ', req.headers);
-//   next();
-// });
+app.use(
+  morgan('combined', {
+    skip: (req, res) => {
+      return res.statusCode < 400;
+    },
+  }),
+);
 
 //Not protected routes
 app.use('/api/free', (req, res) => {
