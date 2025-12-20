@@ -17,20 +17,9 @@
   }
 }
 
-/* Buttons styles */
-.game-button {
-  width: fit-content;
-  height: fit-content;
-  padding: 6px 8px;
-  border-radius: 5px;
-  background-color: inherit;
-  color: inherit;
-  border: none;
+.button {
   cursor: pointer;
-  display: flex;
-  align-items: center;
 }
-
 /* Inputs styles */
 .labeled-input {
   display: flex;
@@ -51,6 +40,6 @@
 }
 
 .input-error {
-  color: var(--color-red);
+  color: var(--error-color);
   font-size: 14px;
 }
