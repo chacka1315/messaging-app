@@ -85,7 +85,7 @@ function MsgItem({ message }) {
 
   const time = (
     <span className={styles.time}>
-      {utils.formatMsgTime(message.createdAt)} <CheckedIcon />{' '}
+      {utils.formatMsgTime(message.createdAt)} <CheckedIcon />
     </span>
   );
 
@@ -95,7 +95,7 @@ function MsgItem({ message }) {
         {message.imageUrl && (
           <img src={message.imageUrl} alt="Unavailable image" />
         )}
-        {message.content}
+        <p className={styles['msg-content']}>{message.content}</p>
         {time}
       </div>
     </div>
