@@ -7,7 +7,7 @@ export class BadRequestError extends Error {
 }
 
 export class UnauthorizedError extends Error {
-  constructor(message) {
+  constructor(message = 'Unauthorized') {
     super(message);
     this.name = 'Unauthorized_Error';
     this.statusCode = 401;
@@ -15,7 +15,7 @@ export class UnauthorizedError extends Error {
 }
 
 export class ForbiddenError extends Error {
-  constructor(message) {
+  constructor(message = 'Forbidden') {
     super(message);
     this.name = 'Forbidden_Error';
     this.statusCode = 403;

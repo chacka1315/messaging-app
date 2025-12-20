@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               Int       @id @default(autoincrement())
+  username         String    @unique @db.VarChar(50)
+  email            String    @unique @db.VarChar(255)
+  password         String    @db.VarChar(255)
+  profile          Profile?
+  sentMessages     Message[] @relation("sentMessages")
+  receivedMessages Message[] @relation("receivedMessages")
+  createdAt        DateTime  @default(now())
+  lastSeen         DateTime  @default(now())
+  refreshToken     String?   @unique
+
+  @@index([username])
+}
+
+model Message {
+  id          Int      @id @default(autoincrement())
+  senderId    Int
+  sender      User     @relation("sentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientId Int
+  recipient   User     @relation("receivedMessages", fields: [recipientId], references: [id], onDelete: Cascade)
+  content     String?
+  imageUrl    String?
+  imageId     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Profile {
+  id        Int       @id @default(autoincrement())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int       @unique
+  birthday  DateTime?
+  bio       String?
+  country   String?
+  avatarUrl String?
+  avatarId  String?
+  bannerUrl String?
+  bannerId  String?
+}

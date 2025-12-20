@@ -13,7 +13,7 @@ export default defineConfig([
       'no-var': 'error',
     },
     languageOptions: {
-      globals: { ...globals.browser, ...globals.node },
+      globals: { ...globals.node },
     },
   },
 ]);
