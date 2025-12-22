@@ -62,7 +62,14 @@
   flex-direction: column;
 }
 
-.submit_btn {
+.submit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.submit_btn,
+.bypass_btn {
   background-color: var(--color-black);
   color: var(--color-purple);
   border: none;
@@ -73,7 +80,14 @@
   justify-content: center;
   align-items: center;
 }
-.submit_btn:hover {
+
+.bypass_btn {
+  display: flex;
+  flex-direction: column;
+}
+
+.submit_btn:hover,
+.bypass_btn:hover {
   filter: contrast(0.8);
 }
 

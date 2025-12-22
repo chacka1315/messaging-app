@@ -76,15 +76,20 @@ function Sidebar({ selected, setSelected }) {
       <Link to="/users" className={styles['new-msg-link']}>
         <NewMsgIcon />
       </Link>
+
       <div className={styles['sidebar-header']}>
         <p className={styles.logo}>iChat</p>
       </div>
+
       <div className={styles['sidebar-content']}>
         {isLoading && (
           <div className={styles.loading}>
             <PulseLoader />
           </div>
         )}
+        <h3 style={{ width: '100%', paddingLeft: '10px' }}>
+          Discussions ({users?.length})
+        </h3>
         {error && <p>{error}</p>}
         {users && usersList}
       </div>

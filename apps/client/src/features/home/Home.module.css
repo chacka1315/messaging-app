@@ -16,12 +16,15 @@
   justify-content: center;
   border-radius: 10px;
   box-shadow: var(--shadow-on-white);
+  width: 50px;
+  height: 50px;
 }
 
 .new-msg-link svg {
   fill: var(--color-purple);
   width: 30px;
   height: 30px;
+  min-width: 30px;
 }
 
 .sidebar {
@@ -145,5 +148,14 @@
   }
   .sidebar-header {
     border-bottom: 1px solid #000;
+  }
+
+  .bio {
+    max-width: 250px;
+  }
+
+  .active-discussion {
+    background: none;
+    border-left-color: transparent;
   }
 }

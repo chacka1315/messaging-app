@@ -16,7 +16,7 @@ export { MdMessage as MsgIcon } from 'react-icons/md';
 export { MdHomeFilled as HomeIcon } from 'react-icons/md';
 export { FaCircle as StatusIcon } from 'react-icons/fa';
 export {
-  LogOut,
+  LogOut as LogoutIcon,
   Undo2 as UndoIcon,
   Eye as EyeIcon,
   EyeOff as EyeOffIcon,

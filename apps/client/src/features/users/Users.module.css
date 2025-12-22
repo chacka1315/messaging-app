@@ -184,8 +184,17 @@
     height: 30px;
   }
 
+  .bio {
+    max-width: 250px;
+  }
+
   .offline,
   .online {
     left: 90%;
+  }
+
+  .active-discussion {
+    background: none;
+    border-left-color: transparent;
   }
 }

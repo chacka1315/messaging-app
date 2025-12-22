@@ -42,8 +42,9 @@ const Login = function () {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
 
+    if (!formData.email || !formData.password) return;
+    setIsLoading(true);
     try {
       const options = { 'Content-Type': 'application/json' };
       const data = await api.post(
@@ -59,6 +60,29 @@ const Login = function () {
     setIsLoading(false);
   };
 
+  const handleBypass = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    const bybassData = {
+      email: import.meta.env.VITE_FREE_LOGIN_EMAIL,
+      password: import.meta.env.VITE_FREE_LOGIN_PWD,
+    };
+
+    try {
+      const options = { 'Content-Type': 'application/json' };
+      const data = await api.post(
+        'auth/login',
+        JSON.stringify(bybassData),
+        options,
+      );
+      localStorage.setItem('jwt', data.token);
+      navigate('/', { replace: true });
+    } catch (error) {
+      setError(error.msg || 'A network error encountered.');
+    }
+    setIsLoading(false);
+  };
   return (
     <div className={styles['main']}>
       <div className={styles.login_form}>
@@ -79,7 +103,6 @@ const Login = function () {
             type="email"
             label="Email"
             onChange={handleChange}
-            required
           >
             {formErr.email && <Error error={formErr.email} />}
           </LabeledInput>
@@ -103,13 +126,24 @@ const Login = function () {
             </Button>
           </LabeledInput>
           {error && <Error error={error} />}
-          <Button
-            className={styles.submit_btn}
-            type="submit"
-            disabled={Object.keys(formErr).length > 0}
-          >
-            {isLoading ? <LoadingSpinner /> : 'Sign in'}
-          </Button>
+          <div className={styles['submit-section']}>
+            <Button
+              className={styles.submit_btn}
+              type="submit"
+              disabled={Object.keys(formErr).length > 0}
+            >
+              {isLoading ? <LoadingSpinner /> : 'Sign in'}
+            </Button>
+            <p style={{ width: '100%', textAlign: 'center' }}>OR</p>
+            <Button
+              className={styles.bypass_btn}
+              onClick={handleBypass}
+              type="button"
+            >
+              <p>Use a random account to visit</p>
+              <p>(Visiter avec un compte random)</p>
+            </Button>
+          </div>
         </form>
       </div>
     </div>

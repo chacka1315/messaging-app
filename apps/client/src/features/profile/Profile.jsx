@@ -4,7 +4,7 @@ import styles from './Profile.module.css';
 import { useParams } from 'react-router';
 import api from '@msgapp/api-client';
 import { ProfileIcon, CalendarIcon, LocationIcon, Button } from '@msgapp/ui';
-import { GiftIcon } from '@msgapp/ui';
+import { GiftIcon, LogoutIcon } from '@msgapp/ui';
 import utils from '@msgapp/utils';
 import EditProfile from './EditProfile';
 
@@ -16,7 +16,6 @@ function Profile() {
   const { user } = useCurrentUserContext();
 
   const { profileId } = useParams();
-
   useEffect(() => {
     const fetchUser = async () => {
       try {
@@ -44,6 +43,11 @@ function Profile() {
     }
   }, [profileId, user]);
 
+  if (!user) {
+    window.location.replace('/login');
+    return null;
+  }
+
   return (
     <div className={styles.profile}>
       {loading && <p className={styles.loading}>Loading...</p>}
@@ -59,6 +63,7 @@ function Profile() {
           user={profile}
           isMe={user.id === profile.id}
           setOnEdit={setOnEdit}
+          setError={setError}
         />
       )}
       {profile && onEdit && (
@@ -68,7 +73,20 @@ function Profile() {
   );
 }
 
-function ShowProfile({ user, isMe, setOnEdit }) {
+function ShowProfile({ user, isMe, setOnEdit, setError }) {
+  const { setUser } = useCurrentUserContext();
+
+  const handleLogout = async () => {
+    try {
+      await api.get('auth/logout');
+      localStorage.clear('jwt');
+      setUser(null);
+      window.location.replace('/login');
+    } catch (error) {
+      setError(error.msg || 'A network error occured.');
+    }
+  };
+
   return (
     <div className={styles['user-profile']}>
       <div className={styles['profile-pics']}>
@@ -87,12 +105,18 @@ function ShowProfile({ user, isMe, setOnEdit }) {
           )}
         </div>
         {isMe && (
-          <Button
-            onClick={() => setOnEdit(true)}
-            className={styles['edit-btn']}
-          >
-            Edit profile
-          </Button>
+          <div className={styles['edit-n-logout']}>
+            <Button
+              onClick={() => setOnEdit(true)}
+              className={styles['edit-btn']}
+            >
+              Edit profile
+            </Button>
+            <Button onClick={handleLogout} className={styles.logoutBtn}>
+              <LogoutIcon />
+              Log out
+            </Button>
+          </div>
         )}
       </div>
       <UserInfos user={user} />

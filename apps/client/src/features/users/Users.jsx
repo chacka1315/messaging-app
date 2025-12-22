@@ -9,7 +9,6 @@ import { useClientTypeContext } from '../../layout/clientTypeContext';
 
 function Users() {
   const [selected, setSelected] = useState(null);
-
   return (
     <div className={styles.users}>
       <Sidebar selected={selected} setSelected={setSelected} />
@@ -111,6 +110,7 @@ function Sidebar({ selected, setSelected }) {
             <PulseLoader />
           </div>
         )}
+        <h3 style={{ width: '100%', paddingLeft: '10px' }}>All users</h3>
         {error && <p>{error}</p>}
         {users && usersList}
       </div>
