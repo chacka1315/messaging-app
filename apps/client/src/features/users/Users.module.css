@@ -109,34 +109,44 @@
   font-weight: 300;
 }
 
+.user-card div {
+  width: 100%;
+}
+
 .username {
   font-weight: 400;
   display: flex;
   align-items: center;
   font-size: 16px;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 20px;
 }
 
 .offline,
 .online {
-  position: absolute;
-  left: 70%;
   width: fit-content;
   height: fit-content;
 }
 
 .offline svg,
 .online svg {
-  height: 8px;
-  width: 8px;
-  min-height: 8px;
-  min-width: 8px;
+  height: 14px;
+  width: 14px;
+  min-height: 14px;
+  min-width: 14px;
 }
+
 .online svg {
-  fill: green;
+  fill: #00c753;
+  border: #ddfce7 4px solid;
+  border-radius: 50%;
 }
 
 .offline svg {
   fill: rgb(223, 223, 223);
+  border: #fafafa 4px solid;
+  border-radius: 50%;
 }
 
 .no-selected {
@@ -186,11 +196,6 @@
 
   .bio {
     max-width: 250px;
-  }
-
-  .offline,
-  .online {
-    left: 90%;
   }
 
   .active-discussion {
